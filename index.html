@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>陈子游AI研究室</title>
+    <meta name="description" content="陈子游AI研究室：AI 小程序、小网站和内容入口。">
+    <style>
+      :root {
+        --bg: #f7f2e8;
+        --surface: #fffaf1;
+        --surface-2: #eee4d2;
+        --ink: #141210;
+        --muted: #6d665e;
+        --line: #d9cdbc;
+        --accent: #ff6a2a;
+        --accent-dark: #d94f17;
+        --green: #697563;
+        --radius: 8px;
+        --shadow: 0 18px 40px rgba(20, 18, 16, 0.10);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        overflow-wrap: anywhere;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 24px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: inline-grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border: 1px solid var(--ink);
+        border-radius: 7px;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav a,
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 250, 241, 0.56);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-decoration: none;
+      }
+
+      .nav a:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+
+      .hero {
+        padding: 82px 0 58px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        max-width: 880px;
+        font-size: clamp(48px, 10vw, 112px);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .hero-rule {
+        display: block;
+        margin-top: 34px;
+      }
+
+      .hero-rule::before {
+        display: block;
+        height: 1px;
+        background: var(--ink);
+        content: "";
+        opacity: 0.88;
+      }
+
+      .section {
+        padding: 34px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .section h2 {
+        font-size: clamp(26px, 4vw, 42px);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .panel-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+
+      .dots {
+        display: flex;
+        gap: 7px;
+      }
+
+      .dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+
+      .dots span:first-child {
+        background: var(--accent);
+      }
+
+      .panel-label {
+        max-width: min(48vw, 220px);
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 800;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .miniapp .panel-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 28px;
+        align-items: center;
+        padding: 28px;
+      }
+
+      .miniapp h3 {
+        font-size: clamp(34px, 6vw, 68px);
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .miniapp p {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .qr-box {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #ffffff;
+      }
+
+      .qr-box img {
+        width: 196px;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .qr-box span {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .project-card {
+        display: grid;
+        min-height: 210px;
+        align-content: space-between;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .project-card:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+      }
+
+      .project-card h3 {
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .project-card .url {
+        margin-top: 18px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+      }
+
+      .arrow {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 34px;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 20px;
+      }
+
+      .social-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 16px;
+      }
+
+      .social-card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .social-card h3 {
+        font-size: 30px;
+        letter-spacing: 0;
+      }
+
+      .official-qr {
+        display: grid;
+        grid-template-columns: 156px minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+        margin-top: 18px;
+      }
+
+      .official-qr img {
+        width: 156px;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #ffffff;
+      }
+
+      .official-qr p,
+      .social-card p {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .redbook-link {
+        display: flex;
+        min-height: 100%;
+        flex-direction: column;
+        justify-content: space-between;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .redbook-link .pill {
+        width: fit-content;
+        margin-top: 32px;
+        border-color: rgba(255, 106, 42, 0.36);
+        color: var(--accent-dark);
+      }
+
+      .footer {
+        padding: 46px 0 32px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          width: min(100% - 24px, 1120px);
+        }
+
+        .topbar {
+          align-items: flex-start;
+          padding: 18px 0;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .panel-label {
+          display: none;
+        }
+
+        .hero {
+          padding: 58px 0 34px;
+        }
+
+        h1 {
+          font-size: 43px;
+          line-height: 1.02;
+        }
+
+        .section {
+          padding: 26px 0;
+        }
+
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .miniapp .panel-body,
+        .project-grid,
+        .social-grid,
+        .official-qr {
+          grid-template-columns: 1fr;
+        }
+
+        .miniapp .panel-body {
+          padding: 18px;
+        }
+
+        .project-card,
+        .social-card {
+          min-height: auto;
+          padding: 18px;
+        }
+
+        .qr-box img,
+        .official-qr img {
+          width: min(220px, 100%);
+        }
+
+        .footer {
+          padding-top: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar shell">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">AI</span>
+        <span>陈子游AI研究室</span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#miniapp">小程序</a>
+        <a href="#projects">小网站</a>
+        <a href="#social">关注</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero shell" aria-label="标题">
+        <h1>陈子游AI研究室</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+      </section>
+
+      <section id="miniapp" class="miniapp section shell" aria-labelledby="miniapp-title">
+        <div class="section-head">
+          <h2 id="miniapp-title">小程序</h2>
+          <span class="pill">微信小程序</span>
+        </div>
+        <div class="panel">
+          <div class="panel-bar" aria-hidden="true">
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="panel-label">xiaowa-guoxue.app</span>
+          </div>
+          <div class="panel-body">
+            <div>
+              <h3>小娃国学</h3>
+              <p>微信扫码体验小娃国学</p>
+            </div>
+            <figure class="qr-box">
+              <img src="assets/xiaowa-guoxue-qr.jpg" alt="小娃国学微信小程序二维码">
+              <span>微信扫一扫</span>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="projects section shell" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title">小网站</h2>
+          <span class="pill">小网站</span>
+        </div>
+        <div class="project-grid">
+          <a class="project-card" href="https://sbti.thedeepai.org/" target="_blank" rel="noreferrer">
+            <div>
+              <h3>SBTI 人格测试</h3>
+              <p class="url">sbti.thedeepai.org</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="project-card" href="https://sbti2.thedeepai.org/" target="_blank" rel="noreferrer">
+            <div>
+              <h3>你没事吧？</h3>
+              <p class="url">sbti2.thedeepai.org</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="social" class="social section shell" aria-labelledby="social-title">
+        <div class="section-head">
+          <h2 id="social-title">关注</h2>
+          <span class="pill">关注</span>
+        </div>
+        <div class="social-grid">
+          <article class="social-card">
+            <h3>公众号</h3>
+            <div class="official-qr">
+              <img src="assets/wechat-official-qr.jpg" alt="陈子游AI研究室公众号二维码">
+              <p>微信扫码关注公众号</p>
+            </div>
+          </article>
+          <article class="social-card">
+            <a
+              class="redbook-link"
+              href="https://www.xiaohongshu.com/user/profile/5f09cc4b000000000100482e"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div>
+                <h3>小红书</h3>
+                <p>打开小红书主页</p>
+              </div>
+              <span class="pill">xiaohongshu.com</span>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer shell">
+      <span>陈子游AI研究室</span>
+    </footer>
+  </body>
+</html>
